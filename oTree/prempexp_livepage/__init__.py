@@ -163,7 +163,7 @@ def live_method(player: Player, data):
         p1, p2 = players
         # 先に送ってきたやつに「少々お待ちください」を表示させたい,これはjava側で実装可能でした
         if data:
-            # print("data", data)
+            print("data", data)
             choice = data['decision_pd']
             # print(choice)
             player.decision_pd = choice
@@ -230,7 +230,7 @@ class BreakUp(Page):
         p1, p2 = players
 
         if data:
-            # print("data", data)
+            print("data", data)
             choice = data['decision_continue']
             player.decision_continue = choice
 
