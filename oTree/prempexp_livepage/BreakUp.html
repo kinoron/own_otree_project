@@ -154,16 +154,32 @@
 
     function liveRecv(data) {
         console.log(data)
-        let {end_game} = data;
+        let {status_continue, end_game} = data; 
         console.log("なんかきた", end_game)
-        if (end_game == 0) {
-            document.getElementById('waiting_opponent').style.display = "none"
-            document.getElementById('main_result').style.display = "block"
+        if (status_continue == 1) {
+            console.log("まだ選んでないよ", status_continue)
+            document.getElementById('main_question').style.display = "block";
+            document.getElementById('waiting_opponent').style.display = "none";
+            document.getElementById('main_result').style.display = "none";
             document.getElementById('result_divorce').style.display = "none";
-        } else if (end_game == 1) {
-            document.getElementById('waiting_opponent').style.display = "none"
-            document.getElementById('main_result').style.display = "block"
-            document.getElementById('result_continue').style.display = "none";
+        } else if (status_continue == 2) {
+            console.log("相手を待ってるよ", status_continue)
+            document.getElementById('main_question').style.display = "none";
+            document.getElementById('waiting_opponent').style.display = "block";
+            document.getElementById('main_result').style.display = "none";
+            document.getElementById('result_divorce').style.display = "none";
+        } else if (status_continue == 3) {
+            if (end_game == 0) {
+                console.log("絶対次の画面に行かせるよ", status_continue)
+                document.getElementById('waiting_opponent').style.display = "none"
+                document.getElementById('main_result').style.display = "block"
+                document.getElementById('result_divorce').style.display = "none";
+            } else if (end_game == 1) {
+                console.log("絶対次の画面に行かせるよ", status_continue)
+                document.getElementById('waiting_opponent').style.display = "none"
+                document.getElementById('main_result').style.display = "block"
+                document.getElementById('result_continue').style.display = "none";
+            }
         }
     }
 

@@ -96,6 +96,7 @@ class Player(BasePlayer):
     opponent_decision_pd = models.BooleanField()
 
     decision_continue = models.BooleanField()
+    status_continue = models.IntegerField(initial = 1)
 
     is_rematched = models.BooleanField(initial=True)
     player_max_round = models.IntegerField(initial=1)
@@ -229,16 +230,24 @@ class BreakUp(Page):
         players = group.get_players()
         p1, p2 = players
 
-        if data:
+        if 'decision_continue' in data:
             print("data", data)
             choice = data['decision_continue']
             player.decision_continue = choice
+            player.status_continue = 2
 
             if p1.field_maybe_none('decision_continue') != None and p2.field_maybe_none('decision_continue') != None:
                     set_continuation(group)
-                    return {
-                        0: dict(
-                            end_game = group.end_game)}
+                    p1.status_continue = 3
+                    p2.states_continue = 3
+        print("status", player.status_continue)
+        return {
+            p.id_in_group: dict(
+                status_continue = p.status_continue,
+                end_game = group.end_game
+                )
+                for p in players
+                }
 
 
 
