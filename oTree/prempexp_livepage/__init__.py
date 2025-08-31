@@ -92,8 +92,8 @@ def set_continuation(group):
 
 class Player(BasePlayer):
     decision_pd = models.BooleanField()
-
     opponent_decision_pd = models.BooleanField()
+    status_pd = models.IntegerField(initial=1)
 
     decision_continue = models.BooleanField()
     status_continue = models.IntegerField(initial = 1)
@@ -163,29 +163,32 @@ def live_method(player: Player, data):
         players = group.get_players()
         p1, p2 = players
         # 先に送ってきたやつに「少々お待ちください」を表示させたい,これはjava側で実装可能でした
-        if data:
+        if 'decision_pd' in data:
             print("data", data)
             choice = data['decision_pd']
-            # print(choice)
+            print(choice)
             player.decision_pd = choice
             # print(player.decision_pd)
             # print(p1, p2)
             # print(p1.field_maybe_none("decision_pd"))
+            player.status_pd = 2
 
             if p1.field_maybe_none("decision_pd") != None and p2.field_maybe_none("decision_pd") != None:
-
+                p1.status_pd = 3
+                p2.status_pd = 3
                 set_payoffs(group) # なんだここ！いやまあいけるか
                 p1.opponent_decision_pd = p2.decision_pd
                 p2.opponent_decision_pd = p1.decision_pd
             
-                return {
-                    p.id_in_group: dict(
-                        payoff = p.payoff,
-                        player_decision = p.field_maybe_none("decision_pd"),
-                        opponent_decision = p.field_maybe_none("opponent_decision_pd"),
-                    )
-                    for p in players
-                }
+        return {
+            p.id_in_group: dict(
+                status_pd = p.status_pd,
+                payoff = p.payoff,
+                player_decision = p.field_maybe_none("decision_pd"),
+                opponent_decision = p.field_maybe_none("opponent_decision_pd"),
+            )
+            for p in players
+        }
         
     
 
@@ -239,7 +242,7 @@ class BreakUp(Page):
             if p1.field_maybe_none('decision_continue') != None and p2.field_maybe_none('decision_continue') != None:
                     set_continuation(group)
                     p1.status_continue = 3
-                    p2.states_continue = 3
+                    p2.status_continue = 3
         print("status", player.status_continue)
         return {
             p.id_in_group: dict(

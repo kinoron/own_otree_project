@@ -10,7 +10,7 @@
         font-family: "Meiryo", sans-serif;
     }
     #main_question {
-        display: block;
+        display: none;
     }
     #continue_message {
         font-size: larger;
@@ -18,6 +18,7 @@
     }
     #waiting_opponent {
         display: none;
+        margin-top: 50px;
     }
     #waiting_message {
         display: flex;
@@ -29,9 +30,11 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        margin-top: 30px;
     }
     #main_result {
         display: none;
+        margin-top: 50px;
     }
     #button_container {
         display: flex;
@@ -52,13 +55,103 @@
     background-color: #fff;
     color: #2589d0;
     font-size: 1em;
-}
-.yesnobutton:hover {
+    }
+    .yesnobutton:hover {
+        border: none;
+        background-color: #2589d0;
+        color: #fff;
+        font-weight: 600;
+    }
+
+    #result_continue {
+        display: flex;
+        align-items: center;
+        grid-gap: 0 .7em;
+        margin: 0 auto;
+        padding: 1em;
+        border-radius: 5px;
+        background-color: #ecffe9;
+        color: #333333;
+        font-size: larger;
+    }
+
+    #result_continue::before {
+        width: 24px;
+        height: 12px;
+        border-bottom: 6px solid #86d67c;
+        border-left: 6px solid #86d67c;
+        transform: rotate(-45deg) translate(2.5px, -2.5px);
+        content: '';
+    }
+
+    #result_continue p {
+        margin: 0;
+        padding: 0 0 0 .7em;
+        border-left: 1px solid #86d67c;
+    }
+
+    #result_divorce {
+        display: flex;
+        align-items: center;
+        grid-gap: 0 .7em;
+        margin: 0 auto;
+        padding: 1em;
+        border-radius: 5px;
+        background-color: #ffebee;
+        color: #333333;
+        font-size: larger;
+    }
+
+    #result_divorce::before {
+        width: 24px;
+        height: 12px;
+        border-bottom: 6px solid #f06060;
+        border-left: 6px solid #f06060;
+        transform: rotate(-45deg) translate(2.5px, -2.5px);
+        content: '';
+        }
+
+    #result_divorce p {
+        margin: 0;
+        padding: 0 0 0 .7em;
+        border-left: 1px solid #f06060;
+    }
+
+    #next {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 100px;
+    }
+
+    .otree-btn-next {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 200px;
+    margin:0 auto;
+    padding: .9em 2em;
     border: none;
+    border-radius: 5px;
     background-color: #2589d0;
     color: #fff;
     font-weight: 600;
+    font-size: larger;
+    content: '次の取引に進む';
 }
+
+    .otree-btn-next::after {
+        transform: rotate(45deg);
+        width: 20px;
+        height: 20px;
+        margin-left: 10px;
+        border-top: 2px solid #fff;
+        border-right: 2px solid #fff;
+        content: '';
+    }
+
+    .otree-btn-next:hover {
+        background-color: #1579c0;
+    }
 
 </style>
 
@@ -92,38 +185,36 @@
             </div>
     </div>
     <div id="waiting_opponent">
-        <div id="waiting_item">
-            <p id="waiting_message">相手の選択を待っています</p>
-            <div id="loading_icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="#2589d0">
-                    <circle cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin="0"/>
-                    </circle>
-                    <circle transform="rotate(45 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".125s"/>
-                    </circle>
-                    <circle transform="rotate(90 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".25s"/>
-                    </circle>
-                    <circle transform="rotate(135 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".375s"/>
-                    </circle>
-                    <circle transform="rotate(180 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".5s"/>
-                    </circle>
-                    <circle transform="rotate(225 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".625s"/>
-                    </circle>
-                    <circle transform="rotate(270 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".75s"/>
-                    </circle>
-                    <circle transform="rotate(315 12 12)" cx="12" cy="2" r="2" opacity=".1">
-                        <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".875s"/>
-                    </circle>
-                </svg>
-            </div>
+        <p id="waiting_message">相手の選択を待っています</p>
+        <div id="loading_icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="#2589d0">
+                <circle cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin="0"/>
+                </circle>
+                <circle transform="rotate(45 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".125s"/>
+                </circle>
+                <circle transform="rotate(90 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".25s"/>
+                </circle>
+                <circle transform="rotate(135 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".375s"/>
+                </circle>
+                <circle transform="rotate(180 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".5s"/>
+                </circle>
+                <circle transform="rotate(225 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".625s"/>
+                </circle>
+                <circle transform="rotate(270 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".75s"/>
+                </circle>
+                <circle transform="rotate(315 12 12)" cx="12" cy="2" r="2" opacity=".1">
+                    <animate attributeName="opacity" from="1" to=".1" dur="1s" repeatCount="indefinite" begin=".875s"/>
+                </circle>
+            </svg>
+        </div>
 
-        </div> 
     </div>
     <div id="main_result">
         <p id="result_continue">
@@ -132,7 +223,9 @@
         <p id="result_divorce">
             今のペアは解散します。次のラウンドでは違う相手との取引が始まります。
         </p>
-        {{ next_button }}
+        <div id="next">
+            {{ next_button }}
+        </div>
     </div>
 </body>
 
@@ -161,21 +254,21 @@
             document.getElementById('main_question').style.display = "block";
             document.getElementById('waiting_opponent').style.display = "none";
             document.getElementById('main_result').style.display = "none";
-            document.getElementById('result_divorce').style.display = "none";
         } else if (status_continue == 2) {
             console.log("相手を待ってるよ", status_continue)
             document.getElementById('main_question').style.display = "none";
             document.getElementById('waiting_opponent').style.display = "block";
             document.getElementById('main_result').style.display = "none";
-            document.getElementById('result_divorce').style.display = "none";
         } else if (status_continue == 3) {
             if (end_game == 0) {
                 console.log("絶対次の画面に行かせるよ", status_continue)
+                document.getElementById('main_question').style.display = "none";
                 document.getElementById('waiting_opponent').style.display = "none"
                 document.getElementById('main_result').style.display = "block"
                 document.getElementById('result_divorce').style.display = "none";
             } else if (end_game == 1) {
                 console.log("絶対次の画面に行かせるよ", status_continue)
+                document.getElementById('main_question').style.display = "none";
                 document.getElementById('waiting_opponent').style.display = "none"
                 document.getElementById('main_result').style.display = "block"
                 document.getElementById('result_continue').style.display = "none";
